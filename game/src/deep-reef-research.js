@@ -1,4 +1,4 @@
-import { dial, randomSequence, TAU } from './scene-art.js';
+import { bottle, dial, leaf, plaque, randomSequence, shadow, TAU } from './scene-art.js';
 
 function fish(a, x, y, size, color, facing = 1) {
   a.path([[x - facing * size * .7, y], [x - facing * size * 1.38, y - size * .45], [x - facing * size * 1.2, y],
@@ -47,9 +47,21 @@ function seafloor(a, is) {
   for (const [x, y, size] of [[242, 172, 12], [268, 164, 10], [261, 186, 7], [286, 175, 9], [307, 164, 6], [317, 180, 7]]) {
     fish(a, x, y, size, '#e6ca84');
   }
-  if (!is('shell')) {
+  {
     a.ellipse(329, 237, 14, 9, '#e0a18d', '#634f68');
-    for (let i = -2; i <= 2; i++) a.path([[330, 243], [330 + i * 5, 230]], null, '#875b77', 1.4);
+    for (let i = -2; i <= (is('shell') ? 1 : 2); i++) a.path([[330, 243], [330 + i * 5, 230]], null, '#875b77', 1.4);
+  }
+  for (let i = 0; i < 9; i++) {
+    const x = 137 + i * 4, y = 225 - i % 3 * 6;
+    leaf(a, x, y, 10, -1.1 + i % 3 * .4, ['#437b7b', '#51888a', '#5c8c88'][i % 3]);
+  }
+  for (let i = 0; i < (is('bubbles') ? 4 : 5); i++) {
+    a.ellipse(352 + i % 2 * 4, 67 - i * 6, 1.8 + i * .35, 1.8 + i * .35, null, '#c3f4e7b0', .9);
+  }
+  a.path([[263, 222], [262, 209], [269, 209], [271, 221]], '#ad947f', '#454958');
+  shadow(a, 267, 223, 21, is('beacon') ? -1 : 1, '#151e39ae');
+  for (const [x, y] of [[365, 101], [379, 93], [393, 87]]) {
+    a.path([[x - 9, y + 3], [x + 4, y - 3]], null, x === 379 && is('glimmer') ? '#7fced1a8' : '#c6fff3a8', 1.5);
   }
 }
 
@@ -89,7 +101,7 @@ export function drawReef(a, is) {
   a.path([[20, 289], [110, 271], [498, 270], [581, 289]], null, '#a7a9a7', 2);
   screen(a, 88, 281, 72, 39, is('wave'));
   screen(a, 437, 280, 73, 39, false);
-  dial(a, 208, 300, 23, is('dial') ? 1.65 : -.87, '#e3cfaa');
+  dial(a, 208, 300, 23, is('dial') ? -.15 : -.87, '#e3cfaa');
   a.rect(251, 281, 83, 31, '#2e4159');
   a.text(is('display') ? '046 m' : '049 m', 292, 303, 16, '#bce7d3', 'Consolas');
   a.rect(355, 284, 64, 27, '#2b3f56');
@@ -97,13 +109,20 @@ export function drawReef(a, is) {
     a.ellipse(365 + i * 14, 298, 3.8, 3.8, i === 2 && is('led') ? '#ef786f' : '#8ce0ba', '#253a52');
   }
   for (let x = 91; x <= 514; x += 14) a.rect(x, 334 + (x % 3), 7, 4, '#aca99f');
-  if (!is('mug')) {
+  {
     a.ellipse(397, 353, 17, 5, '#202d46');
-    a.ellipse(406, 338, 7, 7, null, '#e9ab82', 2);
+    a.ellipse(is('mug') ? 381 : 406, 338, 7, 7, null, '#e9ab82', 2);
     a.path([[383, 331], [403, 331], [399, 349], [387, 350]], '#d38f77', '#523e57', 1.4);
     a.ellipse(393, 331, 10, 3.7, '#824f60', '#eeb382');
   }
   a.path([[24, 339], [68, 327], [84, 342], [36, 358]], '#aec8bb', '#2a3f55', 2);
   for (let i = 0; i < (is('log') ? 2 : 4); i++) a.path([[37 + i * 4, 341 + i * 2], [67 + i * 3, 333 + i * 2]], null, '#5b7b7d', 1.5);
   a.path([[529, 348], [538, 332], [571, 336], [572, 350], [537, 361]], '#7e7a86', '#323c55', 2);
+  plaque(a, 551, 345, 25, is('serial') ? 'P·71' : 'P·77');
+  for (let i = 0; i < 5; i++) {
+    a.ellipse(108 + i * 14, 355, 4.6, 4.6, '#8f8c8a', '#25384c');
+    a.path([[107 + i * 14, 355], [111 + i * 14, i === 2 && is('toggle') ? 357 : 352]], null, '#eee0b4', 1.6);
+  }
+  for (let i = 0; i < 6; i++) bottle(a, 461 + i * 9, 355 + i % 2 * 3, 5, 8 + i % 3 * 3,
+    i === 2 && is('sample') ? '#c59c87' : '#8aacaa');
 }

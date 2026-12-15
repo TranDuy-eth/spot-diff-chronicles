@@ -95,6 +95,9 @@ export function lantern(a, x, y, size, color = '#ffd392') {
 export function moon(a, x, y, radius, crescent = false) {
   const c = a.ctx;
   c.save();
+  c.translate(x, y);
+  c.scale(1, .75);
+  c.translate(-x, -y);
   if (crescent) {
     c.beginPath();
     c.arc(x, y, radius, 0, TAU);
@@ -109,6 +112,11 @@ export function moon(a, x, y, radius, crescent = false) {
 }
 
 export function dial(a, x, y, radius, angle, face = '#f4d492') {
+  const c = a.ctx;
+  c.save();
+  c.translate(x, y);
+  c.scale(1, .81);
+  c.translate(-x, -y);
   a.ellipse(x + 2, y + 4, radius + 2, radius + 2, '#090e18a0');
   a.ellipse(x, y, radius, radius, a.gradient(x - radius, y - radius, x + radius, y + radius, '#f5d294', '#64474b'), '#201f2b', 2);
   a.ellipse(x, y, radius * .81, radius * .81, face, '#503d42');
@@ -120,6 +128,7 @@ export function dial(a, x, y, radius, angle, face = '#f4d492') {
   }
   a.path([[x, y + radius * .28], [x, y], [x + Math.sin(angle) * radius * .62, y - Math.cos(angle) * radius * .62]], null, '#533143', 2.8);
   a.ellipse(x, y, radius * .11, radius * .11, '#b14f46');
+  c.restore();
 }
 
 export function crate(a, x, y, width, height, color = '#a26549') {
@@ -131,11 +140,54 @@ export function crate(a, x, y, width, height, color = '#a26549') {
   a.path([[x + 1, y + height * .42], [x + width - 1, y + height * .42]], null, '#5935409c');
 }
 
+export function plaque(a, x, y, width, value, color = '#dabb81') {
+  a.rect(x - width / 2, y - 7, width, 14, '#382f40');
+  a.rect(x - width / 2 + 1, y - 6, width - 2, 11, '#655044');
+  a.path([[x - width / 2 + 2, y - 5], [x + width / 2 - 2, y - 5]], null, '#e6b67b');
+  a.text(value, x, y + 3, 9.5, color, 'Consolas');
+}
+
+export function bottle(a, x, y, width, height, color, seal = '#dfa780') {
+  a.ellipse(x + 1, y + 1, width * .66, 3, '#18243277');
+  a.path([[x - width / 2, y], [x - width / 2, y - height * .68], [x - width * .2, y - height * .82],
+    [x - width * .2, y - height], [x + width * .2, y - height], [x + width * .2, y - height * .82],
+    [x + width / 2, y - height * .68], [x + width / 2, y]], a.gradient(x - width / 2, y, x + width / 2, y, '#8fa09a', color, '#2e4958'), '#303248');
+  a.rect(x - width * .25, y - height - 2, width * .5, 3, seal);
+  a.rect(x - width * .29, y - height * .59, 1.4, height * .38, '#fff2ba92');
+}
+
+export function book(a, x, y, width, height, color, raisedBand = false) {
+  a.rect(x, y - height, width, height, '#393449');
+  a.rect(x + 1, y - height + 1, width - 1.8, height - 2, color);
+  a.rect(x + 2, y - height + 2, 1, height - 4, '#ffe6a664');
+  a.rect(x + 2, y - height * (raisedBand ? .69 : .38), width - 3.8, 1.5, '#e2b97e');
+  if (height > 24) a.rect(x + 2, y - height * .79, width - 3.8, 1, '#e2b97e9e');
+}
+
+export function leaf(a, x, y, length, angle, color) {
+  a.ellipse(x, y, length, length * .27, color, '#314e4f', .9, angle);
+  const dx = Math.cos(angle) * length * .85, dy = Math.sin(angle) * length * .85;
+  a.path([[x - dx, y - dy], [x + dx, y + dy]], null, '#d8dfaa68', .8);
+}
+
+export function bird(a, x, y, color, facing = 1) {
+  a.path([[x, y + 2], [x - 7 * facing, y + 6], [x - 3 * facing, y - 2]], color, '#362f42');
+  a.ellipse(x, y, 5.4, 3.4, color, '#362f42', 1, -.18 * facing);
+  a.ellipse(x + 4 * facing, y - 3, 2.5, 2.5, color, '#362f42');
+  a.path([[x + 6 * facing, y - 3], [x + 9 * facing, y - 2]], null, '#e3b782');
+  a.path([[x - 1, y + 3], [x - 1, y + 6], [x + 3, y + 6]], null, '#e0a879');
+}
+
+export function shadow(a, x, y, reach, direction, color = '#24223878') {
+  a.path([[x - 5, y - 2], [x + 6, y - 3], [x + reach * direction, y + 5],
+    [x + (reach - 9) * direction, y + 8]], color);
+}
+
 export function finishIllustration(a, seed) {
   const c = a.ctx;
   const grain = randomSequence(seed);
   c.save();
-  for (let i = 0; i < 6500; i++) {
+  for (let i = 0; i < 4800; i++) {
     const x = grain() * WIDTH;
     const y = grain() * HEIGHT;
     const size = .4 + grain() * 1.25;
@@ -143,7 +195,7 @@ export function finishIllustration(a, seed) {
   }
   const vignette = c.createRadialGradient(300, 172, 124, 300, 179, 374);
   vignette.addColorStop(0, '#12142400');
-  vignette.addColorStop(1, '#130c2882');
+  vignette.addColorStop(1, '#130c285e');
   a.rect(0, 0, WIDTH, HEIGHT, vignette);
   c.restore();
 }

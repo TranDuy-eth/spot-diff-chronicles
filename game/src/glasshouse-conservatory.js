@@ -1,4 +1,4 @@
-import { dial, randomSequence, TAU } from './scene-art.js';
+import { bird, bottle, dial, leaf, plaque, randomSequence, shadow, TAU } from './scene-art.js';
 
 function foliage(a, x, y, size, seed, colors) {
   const random = randomSequence(seed);
@@ -52,7 +52,14 @@ function greenhouse(a, is) {
   a.rect(0, 252, 600, 128, a.gradient(0, 251, 0, 380, '#94a77e', '#698779', '#426660'));
   for (let x = -190; x < 800; x += 62) a.path([[300 + (x - 300) * .21, 249], [x, 380]], null, '#395b5c', 1.4);
   for (const y of [265, 282, 306, 336, 373]) a.path([[0, y], [600, y]], null, '#d6c99a85', 1.4);
-  dial(a, 341, 80, 17, is('gauge') ? -1.3 : .85);
+  for (const [x, y, facing] of [[237, 228, 1], [365, 228, -1]]) {
+    a.ellipse(x, y + 27, 21, 6, '#244f4c63');
+    a.path([[x - 13, y], [x + 13, y], [x + 11, y + 24], [x - 10, y + 26]], '#b67d62', '#526662', 1.6);
+    a.ellipse(x, y, 13, 4, '#816257', '#d7a67b');
+    for (let i = 0; i < 5; i++) leaf(a, x + (i - 2) * 4, y - 5 - i % 3 * 6, 7,
+      -1 + i * .36 * facing, greens[i % greens.length]);
+  }
+  dial(a, 341, 80, 17, is('gauge') ? .12 : .85);
 }
 
 export function drawConservatory(a, is) {
@@ -78,16 +85,16 @@ export function drawConservatory(a, is) {
     a.path([[545, 247], [x, y]], null, '#3b6b53', 2);
     flower(a, x, y, 9, is('orchid') ? '#e5c45e' : '#c78eaa', 5);
   }
-  if (!is('basket')) {
+  {
     a.path([[83, 28], [62, 98], [104, 98], [83, 28]], null, '#605348', 1.7);
     pot(a, 83, 93, 58, 277, '#a4875c', greens);
+    for (let i = 0; i < (is('basket') ? 3 : 4); i++) a.path([[71 + i * 8, 96], [75 + i * 6, 111]], null, '#e5bb7e', 1.5);
   }
   a.ellipse(463, 108, 17, 17, '#ffd99828', '#ccb2778f', 1);
-  if (!is('butterfly')) {
-    a.ellipse(457, 105, 8, 5.3, '#ffbd60', '#7c5550', 1, .6);
-    a.ellipse(468, 104, 8, 5.3, '#e98868', '#7c5550', 1, -.7);
-    a.ellipse(463, 107, 1.7, 6, '#744650');
-  }
+  a.ellipse(457, 105, 8, 5.3, '#ffbd60', '#7c5550', 1, .6);
+  a.ellipse(468, 104, 8, 5.3, '#e98868', '#7c5550', 1, -.7);
+  a.ellipse(463, 107, 1.7, 6, '#744650');
+  a.ellipse(is('butterfly') ? 458 : 468, 104, 2, 1.7, '#713f51');
   a.ellipse(297, 277, 34, 8, '#3b6058');
   a.path([[273, 270], [323, 270], [315, 297], [282, 297]], '#938879', '#4f6460', 2);
   a.ellipse(298, 268, 36, 12, '#98b7a2', '#456e66', 2);
@@ -105,7 +112,7 @@ export function drawConservatory(a, is) {
   a.ellipse(206, 326, 27, 6, '#354f4e');
   a.ellipse(211, 310, 17, 13, '#8da76b', '#435b50', 2);
   a.ellipse(218, 299, 10, 8, null, '#53785f', 2);
-  const spout = is('can') ? 236 : 173;
+  const spout = is('can') ? 182 : 173;
   a.path([[211, 314], [spout, 299], [spout, 291]], null, '#688b63', 6);
   a.path([[spout - 5, 290], [spout + 5, 290]], null, '#d0c780', 4);
   a.path([[369, 325], [369, 291]], null, '#694e4e', 3);
@@ -113,4 +120,23 @@ export function drawConservatory(a, is) {
   a.text(is('label') ? 'B–8' : 'B–3', 367, 302, 11, '#464b49');
   foliage(a, 0, 380, 76, 122, greens);
   foliage(a, 594, 380, 77, 54, greens);
+  for (const [x, y] of [[31, 116], [132, 122], [222, 136], [375, 142], [510, 125], [568, 113]]) {
+    a.path([[x, y - 21], [x, y + 11]], null, '#537367');
+    a.ellipse(x, y + 9, 5.4, 5.4, '#a3a484', '#435d57');
+    a.path([[x - 2, y + 9], [x + 2, y + 9]], null, '#ded3a2');
+  }
+  for (let i = 0; i < 7; i++) bottle(a, 393 + i * 12, 219 + i * 1.95, 6, 9 + i % 3 * 3,
+    i === 1 && is('vial') ? '#ddae84' : '#83a587');
+  for (let i = 0; i < 7; i++) {
+    const x = 243 + i * 19, y = 345 + i % 2 * 11;
+    leaf(a, x, y, 7.7, i === 5 && is('fallen') ? 1.1 : -.32, '#a6ac6a');
+  }
+  a.path([[397, 31], [418, 31], [418, 61], [397, 61]], '#758f75', '#335e57', 1.5);
+  a.path([[399, 56], [is('vent') ? 414 : 411, is('vent') ? 42 : 57]], null, '#fae6ab', 2);
+  bird(a, is('perch') ? 264 : 253, 189, '#e5b376');
+  shadow(a, 545, 338, 23, is('shade') ? -1 : 1);
+  a.ellipse(545, 336, 6, 4, '#b58e6f', '#594a55');
+  const pool = [[290, 271, 6], [304, 272, 6], [315, 269, 4]];
+  for (const [x, y, w] of is('koi') ? pool.slice(0, 2) : pool) a.ellipse(x, y, w, 1.3, '#f2bc82b8', null, 1, -.2);
+  plaque(a, 261, 211, 27, is('nursery') ? 'IV' : 'VI');
 }

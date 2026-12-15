@@ -1,4 +1,4 @@
-import { crate, dial, lantern, moon, randomSequence, TAU } from './scene-art.js';
+import { book, bottle, crate, dial, lantern, moon, plaque, randomSequence, shadow, TAU } from './scene-art.js';
 
 function gear(a, x, y, radius, teeth, phase = 0) {
   const outline = [];
@@ -85,19 +85,20 @@ export function drawObservatory(a, is) {
   gear(a, 60, 93, 36, 13);
   gear(a, 91, 128, 23, 10, .45);
   gear(a, 48, 151, 26, 12);
-  dial(a, 545, 83, 35, is('clock') ? 2.3 : .65);
+  dial(a, 545, 83, 35, is('clock') ? 1.37 : .65);
   a.path([[545, 119], [545, 166]], null, '#a97b69', 3);
-  if (!is('pendulum')) a.ellipse(545, 172, 10, 11, '#e2ac75', '#5c485c', 2);
-  lantern(a, 77, 210, 15, is('lamp') ? '#a3efdb' : '#ffbf77');
+  a.ellipse(is('pendulum') ? 551 : 545, 172, 8, 10, '#e2ac75', '#5c485c', 2);
+  lantern(a, 77, 210, 15, is('lamp') ? '#e9d594' : '#ffae78');
   lantern(a, 536, 220, 13);
   telescope(a, is('lens'));
   a.ellipse(113, 334, 84, 12, '#242237ae');
   crate(a, 46, 283, 66, 44, '#916250');
   crate(a, 107, 300, 52, 36, '#77545c');
   a.ellipse(79, 282, 25, 6, '#cba780', '#615064', 2);
-  if (!is('book')) {
+  {
     a.path([[116, 292], [142, 282], [162, 288], [136, 299]], '#944e61', '#362d46', 2);
     a.path([[116, 292], [136, 299], [163, 288], [162, 294], [137, 305], [116, 299]], '#e6bd8e', '#664959');
+    a.path([[126, 291], [is('book') ? 139 : 145, is('book') ? 291 : 285]], null, '#e4b589', 1.6);
   }
   a.path([[420, 309], [566, 310], [562, 326], [425, 323]], '#96696a', '#302a42', 2);
   for (const x of [434, 551]) a.path([[x, 320], [x - 4, 357]], null, '#392d46', 8);
@@ -113,4 +114,30 @@ export function drawObservatory(a, is) {
     a.rect(x, 289 - i * 3, 6, 17 + i * 3, i % 2 ? '#95c4b2' : '#cb8673');
     a.rect(x + 1, 285 - i * 3, 4, 4, '#e2b38e');
   }
+  for (const [x, y, width] of [[13, 53, 89], [498, 48, 86], [9, 247, 95], [498, 250, 90]]) {
+    a.rect(x, y, width, 4, '#a57469');
+    a.rect(x, y + 4, width, 3, '#352d45');
+    for (let i = 0; i < 7; i++) a.ellipse(x + 6 + i * 12, y + 1.5, 1.2, 1.2, '#f0bd88');
+  }
+  for (let i = 0; i < (is('spines') ? 5 : 6); i++) book(a, 15 + i * 12, 52, 10, 15 + i % 3 * 5,
+    ['#a37770', '#7a8e89', '#ad8a68'][i % 3], i % 3 === 0);
+  for (let i = 0; i < 6; i++) bottle(a, 508 + i * 12, 47, 7, 10 + i % 3 * 4, i === 2 && is('essence') ? '#ba826f' : '#78a198');
+  a.path([[456, 73], [473, 73], [473, 129], [456, 129]], '#494159', '#a48078', 1.5);
+  for (let i = 0; i < 6; i++) a.path([[459, 81 + i * 8], [467, 81 + i * 8]], null, '#d7a981');
+  a.path([[457, is('slider') ? 103 : 117], [471, is('slider') ? 100 : 114]], null, '#eab679', 2.4);
+  plaque(a, 382, 276, 29, is('serial') ? 'E-17' : 'E-11');
+  for (let x = 180; x < 430; x += 17) {
+    a.ellipse(x, 259, 1.6, 1.6, '#f2cc95');
+    a.path([[x - 3, 254], [x + 3, 254]], null, '#724b62');
+  }
+  a.path([[189, 112], [193, 108], [202, 111], [198, 116]], '#a1bca959');
+  a.path([[192, is('glint') ? 122 : 121], [is('glint') ? 207 : 202, 117]], null, '#e3cfad83', 1.5);
+  a.path([[152, 336], [187, 333], [202, 346], [168, 351]], '#a3837878', '#baa38966');
+  shadow(a, 175, 341, 25, is('shadow') ? -1 : 1, '#161829cc');
+  a.ellipse(175, 340, 8, 3, '#c59572', '#60485b');
+  for (let i = 0; i < (is('screws') ? 3 : 4); i++) {
+    a.ellipse(498 + i * 9, 325, 2.1, 2.1, '#ceab83', '#47384e');
+  }
+  a.ellipse(33, 218, 8.5, 8.5, '#4c4257', '#ac886e', 1.4);
+  a.path([[33, 218], [is('valve') ? 39 : 33, is('valve') ? 214 : 210]], null, '#e4b383', 2);
 }

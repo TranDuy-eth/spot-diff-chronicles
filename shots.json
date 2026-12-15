@@ -1,6 +1,6 @@
 [
-  { "name": "1-start.jpg", "query": "?case=1&found=3&hint=1&loupe=1&time=72&shot=1" },
-  { "name": "2-play.jpg", "query": "?case=4&found=7&time=16&shot=1" },
-  { "name": "3-end.jpg", "query": "?case=5&time=38&modal=clear&shot=1" },
-  { "name": "4-archive.jpg", "query": "?case=3&modal=select&shot=1" }
+  { "name": "1-harbor-bazaar.jpg", "query": "?case=1&set=1&found=5&latest=1&loupe=1&time=87&cover=1&shot=1" },
+  { "name": "2-clockwork-orrery.jpg", "query": "?case=2&set=2&found=7&hint=1&time=62&shot=1" },
+  { "name": "3-botanical-ward.jpg", "query": "?case=3&set=3&found=11&miss=1&time=39&shot=1" },
+  { "name": "4-crimson-express.jpg", "query": "?case=5&set=3&found=13&time=11&shot=1" }
 ]

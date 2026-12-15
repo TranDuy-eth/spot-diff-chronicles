@@ -50,7 +50,8 @@ export class CaseAudio {
     } else if (event === 'miss') {
       this.tone(118, 49, 0, .19, .14, 'triangle');
     } else if (event === 'tick') {
-      this.tone(value <= 5 ? 840 : 620, 360, 0, .075, .045, 'triangle');
+      this.tone(value <= 5 ? 220 : 162, 78, 0, .115, .075, 'triangle');
+      this.tone(112, 64, .17, .105, .05, 'sine');
     } else if (event === 'clear') {
       [392, 494, 587, 784, 988].forEach((pitch, index) => {
         this.tone(pitch, pitch, .2 + index * .11, .42, .085, 'triangle');

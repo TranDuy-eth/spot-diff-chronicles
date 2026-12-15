@@ -1,6 +1,6 @@
-import { crate, lantern, moon, randomSequence } from './scene-art.js';
+import { bird, bottle, crate, lantern, moon, plaque, randomSequence, shadow } from './scene-art.js';
 
-function harborSky(a, altered) {
+function harborSky(a) {
   a.rect(0, 0, 600, 242, a.gradient(0, 0, 0, 235, '#344164', '#a45e70', '#ed9a70', '#f6be85'));
   a.glow(347, 124, 148, '#ffc889', .48);
   const random = randomSequence(124);
@@ -11,7 +11,7 @@ function harborSky(a, altered) {
     a.ellipse(x, y, w, 1 + random() * 3, i % 3 ? '#fbc08a25' : '#583d6323');
   }
   a.glow(365, 62, 51, '#ffe0a2', .53);
-  moon(a, 365, 62, 24, altered);
+  moon(a, 365, 62, 20);
   for (const [x, y] of [[317, 102], [341, 87], [394, 119]]) {
     a.path([[x - 7, y + 2], [x - 3, y], [x, y + 2], [x + 4, y - 1], [x + 8, y]], null, '#61475b', 1.5);
   }
@@ -30,7 +30,7 @@ function harborSky(a, altered) {
   a.glow(403, 162, 20, '#ffbe79', .54);
 }
 
-function harborWater(a, altered) {
+function harborWater(a, is) {
   a.rect(0, 202, 600, 178, a.gradient(0, 202, 0, 370, '#756070', '#387376', '#254953', '#303646'));
   const random = randomSequence(555);
   for (let i = 0; i < 219; i++) {
@@ -47,7 +47,16 @@ function harborWater(a, altered) {
   a.path([[292, 245], [292, 130]], null, '#573747', 3);
   a.path([[286, 150], [245, 234], [286, 230]], a.gradient(247, 169, 291, 223, '#ffe0a8', '#dc855d'), '#945d59');
   a.path([[297, 164], [347, 232], [297, 229]], a.gradient(296, 187, 351, 225, '#f3c48c', '#ad6570'), '#945d59');
-  a.path([[289, 145], [289, 132], [altered ? 267 : 318, 136], [289, 145]], '#f17161', '#693e56');
+  a.path([[289, 145], [289, 132], [is('pennant') ? 270 : 309, 136], [289, 145]], '#f17161', '#693e56');
+  for (const m of [0, 1, 2]) {
+    const y = 277 + m * 4;
+    const x = 352 + m * 2 + (is('reflection') ? 7 : 0);
+    a.path([[x - 17 + m * 3, y], [x + 6, y]], null, '#f5bf907d', 1.8);
+  }
+  for (const [x, y] of [[211, 216], [376, 215], [409, 236]]) {
+    a.path([[x - 10, y], [x + 12, y], [x + 7, y + 4], [x - 7, y + 4]], '#563e55');
+    a.path([[x + 2, y], [x + 2, y - 13], [x + 11, y - 1]], '#d39a77', '#634753');
+  }
   a.path([[245, 233], [286, 219]], null, '#fff0bf88');
   a.ellipse(316, 258, 5, 3, '#ffbc82');
   for (const [x, y, w] of [[232, 278, 88], [269, 283, 72], [254, 288, 43], [299, 292, 58]]) {
@@ -99,6 +108,7 @@ function harborMarket(a, is) {
       a.ellipse(x + dx, y - dy, 3.2, 3.2, x === 104 ? '#ee7748' : x === 61 ? '#f5b053' : '#adb367', '#613c4870');
     }
   }
+  for (let i = 0; i < (is('fruit') ? 3 : 4); i++) a.ellipse(127 + i * 5.2, 209 - i % 2, 2.4, 2.5, '#e1a36a', '#613e4f');
   // A lantern cord sags from the facade toward the tea stall.
   const c = a.ctx;
   c.beginPath();
@@ -108,7 +118,8 @@ function harborMarket(a, is) {
   c.lineWidth = 1.8;
   c.stroke();
   lantern(a, 156, 84, 13);
-  lantern(a, 198, 109, 15, is('lantern') ? '#71edca' : '#ffb475');
+  lantern(a, 198, 109, 15);
+  for (let i = 0; i < (is('tassels') ? 3 : 4); i++) a.path([[192 + i * 4, 121], [191 + i * 4, 128 + i % 2]], null, '#f5ba7f', 1.2);
   lantern(a, 247, 120, 12);
   lantern(a, 279, 115, 9);
 
@@ -119,11 +130,14 @@ function harborMarket(a, is) {
   a.arch(499, 132, 54, 105, a.gradient(500, 131, 550, 238, '#ffe4a3', '#a96453'), '#633d49', 2);
   a.path([[526, 135], [526, 237], [552, 238], [552, 238]], null, '#674047', 3);
   a.path([[500, 183], [552, 183]], null, '#674047', 3);
-  a.path([[474, 196], [571, 191], [585, 215], [461, 221]], is('awning') ? '#ca695c' : '#397e77', '#613d4a', 2);
-  for (let x = 470; x < 573; x += 23) a.path([[x + 7, 197], [x + 16, 197], [x + 10, 218], [x, 219]], '#f3be83');
+  a.path([[474, 196], [571, 191], [585, 215], [461, 221]], '#397e77', '#613d4a', 2);
+  for (let x = 470; x < 573; x += 23) {
+    const shift = x === 516 && is('awning') ? -7 : 0;
+    a.path([[x + 7, 197], [x + 16, 197], [x + 10 + shift, 218], [x + shift, 219]], '#f3be83');
+  }
   a.rect(452, 133, 35, 29, '#473646');
   a.rect(454, 135, 31, 25, '#5d4a49');
-  a.text(is('sign') ? 'INN' : 'TEA', 469.5, 152, 12, '#ffe0a2');
+  a.text('TEA', 469.5, 152, 12, '#ffe0a2');
   lantern(a, 575, 163, 14);
   a.ellipse(114, 341, 82, 15, '#29273ab8');
   crate(a, 23, 288, 54, 38);
@@ -135,26 +149,64 @@ function harborMarket(a, is) {
   a.ellipse(493, 347, 95, 14, '#29273ab8');
   crate(a, 449, 293, 59, 50);
   crate(a, 520, 274, 48, 46);
-  if (!is('pot')) {
+  {
     a.ellipse(482, 297, 15, 5, '#603b40');
     a.ellipse(482, 277, 13, 20, a.gradient(469, 272, 494, 285, '#ffd088', '#8c4d51'), '#673c47');
     a.ellipse(482, 258, 9, 4, '#d89366', '#70414b');
-    a.path([[471, 277], [493, 277]], null, '#ffe1a5', 2);
+    a.path([[471, 277], [493, is('pot') ? 280 : 277]], null, '#ffe1a5', 2);
   }
   for (const [x, y] of [[213, 284], [385, 311], [407, 302]]) {
     a.rect(x, y - 14, 5, 17, '#593b42');
     a.ellipse(x + 2.5, y - 14, 2.5, 2, '#dc9875');
   }
+  plaque(a, 77, 159, 24, is('plaque') ? 'Q·7' : 'Q·1');
+  for (let i = 0; i < 9; i++) {
+    bottle(a, 495 + i * 10, 246 - i * .32, 6, 9 + i % 3 * 3, i === 4 && is('bottle') ? '#8cc0aa' : ['#789a82', '#a6736e', '#a98767'][i % 3]);
+  }
+  for (let i = 0; i < 5; i++) {
+    const x = 27 + i * 22;
+    a.ellipse(x, 244 - i * 1.2, 7, 3, '#825255', '#bd8763');
+    a.path([[x - 5, 242 - i], [x + 4, 244 - i]], null, i === 2 && is('front') ? '#8db2a2' : '#efb583');
+  }
+  for (const [x, y] of [[174, 267], [193, 279], [215, 293], [237, 308]]) {
+    shadow(a, x, y + 6, 18, x === 215 && is('bollard') ? -1 : 1);
+    a.ellipse(x, y + 7, 5, 2, '#70474b');
+    a.rect(x - 2, y - 4, 4, 11, '#bd8b65');
+  }
+  bird(a, 410 + (is('bird') ? 9 : 0), 299, '#8b7a78');
+  for (const [x, y, color] of [[73, 89, '#a68378'], [111, 101, '#a89372'], [135, 90, '#8c857c']]) {
+    a.ellipse(x, y, 2.6, 2.8, color);
+    a.path([[x - 3, y + 7], [x + 2, y + 4], [x + 6, y + 8]], color);
+  }
+  const links = is('rigging') ? 4 : 5;
+  for (let i = 0; i < links; i++) a.ellipse(229 + i * 5, 235 + i * 1.5, 2.8, 1.6, null, '#e2b289', 1.15);
+  for (let i = 0; i < 6; i++) {
+    a.ellipse(465 + i * 9, 343 + i % 2 * 2, 2, 1.4, '#d1a178');
+    a.path([[545 + i * 6, 321], [542 + i * 6, 329]], null, '#e0a1777a');
+  }
+  a.path([[529, 301], [555, 301], [555, is('brace') ? 289 : 310]], null, '#eab07a', 2);
+  c.beginPath();
+  c.moveTo(152, 329);
+  c.quadraticCurveTo(171, 332, is('cat') ? 183 : 178, is('cat') ? 328 : 315);
+  c.lineWidth = 3;
+  c.strokeStyle = '#523646';
+  c.stroke();
+  a.ellipse(146, 328, 12, 5, '#624455');
+  a.ellipse(139, 323, 5, 5, '#624455');
+  a.path([[135, 322], [135, 316], [141, 320]], '#624455');
 }
 
 export function drawHarbor(a, is) {
-  harborSky(a, is('moon'));
-  harborWater(a, is('pennant'));
+  harborSky(a);
+  harborWater(a, is);
   harborMarket(a, is);
-  if (!is('coins')) {
-    for (const [x, y] of [[313, 341], [325, 346], [336, 340]]) {
+  {
+    const coins = [[313, 341], [325, 346], [336, 340]];
+    for (const [x, y] of is('coins') ? coins.slice(0, 2) : coins) {
       a.ellipse(x, y + 2, 4.5, 2.6, '#382938');
       a.ellipse(x, y, 4.5, 2.6, '#e5a750', '#633d49');
     }
   }
+  a.path([[31, 299], [71, 299]], null, '#e5a9787f');
+  plaque(a, 49, 307, 21, is('cargo') ? 'N·4' : 'H·8');
 }

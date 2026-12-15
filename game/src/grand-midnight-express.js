@@ -1,6 +1,6 @@
-import { dial, lantern, randomSequence, TAU } from './scene-art.js';
+import { book, bottle, dial, lantern, plaque, randomSequence, shadow, TAU } from './scene-art.js';
 
-function cabinWindow(a, x, y, w, h, seed, moon) {
+function cabinWindow(a, x, y, w, h, seed, moon, alteredGlint = false) {
   const c = a.ctx;
   a.arch(x - 6, y - 6, w + 12, h + 12, '#69444e', '#d2a476', 3);
   a.arch(x, y, w, h, a.gradient(x, y, x, y + h, '#2d3d65', '#666687', '#a07a8b'), '#362d48', 2);
@@ -14,7 +14,7 @@ function cabinWindow(a, x, y, w, h, seed, moon) {
   }
   if (moon) {
     a.glow(x + w * .57, y + h * .29, 33, '#ffe1bc', .73);
-    a.ellipse(x + w * .57, y + h * .29, 12, 12, '#ffe0bd');
+    a.ellipse(x + w * .57, y + h * .29, 12, 9, '#ffe0bd');
   }
   a.path([[x, y + h * .77], [x + w * .24, y + h * .63], [x + w * .44, y + h * .79], [x + w * .76, y + h * .60],
     [x + w, y + h * .73], [x + w, y + h], [x, y + h]], '#50445f');
@@ -23,6 +23,10 @@ function cabinWindow(a, x, y, w, h, seed, moon) {
     a.path([[px, py], [px + 4 + random() * 10, py]], null, '#e0ab8a8a', 1);
   }
   a.path([[x - 7, y + h * .5], [x + w, y + h * .13], [x + w, y + h * .27], [x, y + h * .67]], '#fff0d323');
+  if (moon) {
+    const glint = alteredGlint ? -.1 : .1;
+    a.path([[x + w * .31, y + h * .72], [x + w * (.31 + glint), y + h * .68]], null, '#ffedcf9d', 2.1);
+  }
   c.restore();
   a.path([[x + w / 2, y + 3], [x + w / 2, y + h], [x + w, y + h]], null, '#795561', 3);
 }
@@ -86,9 +90,17 @@ export function drawExpress(a, is) {
   a.ellipse(323, 226, 4.5, 4.5, '#eac391');
   a.rect(280, 205, 39, 13, '#684852');
   a.text(is('door') ? '06' : '08', 299.5, 215, 10, '#ffe0a4');
-  dial(a, 300, 101, 18, is('clock') ? 1.36 : -.37);
-  cabinWindow(a, 46, 85, 123, 139, 402, !is('moon'));
+  dial(a, 300, 101, 18, is('clock') ? .4 : -.37);
+  cabinWindow(a, 46, 85, 123, 139, 402, true, is('moon'));
   cabinWindow(a, 430, 85, 123, 139, 552, true);
+  for (const [x, face] of [[45, 1], [171, -1], [428, 1], [554, -1]]) {
+    a.path([[x, 97], [x + 15 * face, 86], [x + 13 * face, 115], [x + 5 * face, 146],
+      [x + 8 * face, 175], [x, 201]], a.gradient(x, 104, x + 14 * face, 136, '#6f4b60', '#a37077'), '#634459', 1.4);
+    for (let i = 1; i <= 3; i++) {
+      a.path([[x + i * 3 * face, 102], [x + i * 2 * face, 134], [x + i * face, 148]], null, '#e0ab8f68');
+    }
+    a.path([[x, 147], [x + 7 * face, 144]], null, '#edbb83', 1.8);
+  }
   a.path([[0, 237], [224, 251], [373, 251], [600, 237], [600, 380], [0, 380]],
     a.gradient(0, 253, 0, 380, '#9b6b6b', '#5e495d', '#352e48'), '#4b374e', 3);
   a.path([[268, 253], [333, 253], [410, 380], [192, 380]], '#8b4e62', '#bf917b', 2);
@@ -102,10 +114,10 @@ export function drawExpress(a, is) {
   luggage(a, 58, 35, 50, 25, '#8c555f', is('straps') ? 1 : 2);
   luggage(a, 125, 46, 57, 23, '#547073', 2);
   luggage(a, 442, 45, 50, 27, '#72596f', 2);
-  if (!is('hat')) {
+  {
     a.ellipse(534, 59, 22, 5, '#503e56', '#d39d81', 1.1);
     a.arch(523, 41, 22, 17, '#795665', '#b58479', 1);
-    a.rect(523, 53, 22, 4, '#d29778');
+    a.rect(523, 53, 22, is('hat') ? 2 : 4, '#d29778');
   }
   for (const [x, y, size] of [[23, 133, 19], [191, 153, 13], [410, 153, 13], [577, 133, 19]]) {
     a.glow(x, y, 57, '#ffd58b', .42);
@@ -115,7 +127,8 @@ export function drawExpress(a, is) {
   upholstery(a, 439, 209, 179, 114, '#854e63');
   a.path([[0, 311], [156, 304], [202, 336], [190, 358], [0, 369]], '#925a6b', '#4c394e', 3);
   a.path([[600, 311], [444, 304], [398, 336], [410, 358], [600, 369]], '#925a6b', '#4c394e', 3);
-  cushion(a, 71, 289, is('pillow') ? '#83c3b7' : '#efbf83');
+  cushion(a, 71, 289, '#efbf83');
+  for (let i = 0; i < (is('pillow') ? 2 : 3); i++) a.path([[59 + i * 7, 283 - i], [63 + i * 7, 297 - i]], null, '#9c6577', 1.7);
   cushion(a, 550, 288, '#efbf83');
   for (const x of [168, 432]) {
     a.path([[x, 276], [x, 346]], null, '#5f4657', 8);
@@ -131,10 +144,10 @@ export function drawExpress(a, is) {
   a.path([[419, 267], [441, 260], [452, 270], [431, 278]], '#dcc4a4', '#745560', 1.3);
   a.path([[428, 266], [440, 263]], null, '#776071');
   if (!is('ticket')) a.path([[444, 273], [458, 268], [464, 272], [450, 278]], '#e49a84', '#7b5962');
-  if (!is('vase')) {
+  {
     a.path([[412, 253], [420, 253], [424, 270], [408, 270]], '#78a29b', '#54465a', 1.3);
     a.path([[416, 255], [411, 243], [417, 236]], null, '#7e9d77', 2);
-    a.ellipse(418, 237, 5, 3.5, '#ebad9b');
+    a.ellipse(418, 237, 5, 3.5, is('vase') ? '#e7c785' : '#eb9b9b');
   }
   a.ellipse(298, 351, 18, 7, '#653e57');
   if (!is('brooch')) {
@@ -148,4 +161,14 @@ export function drawExpress(a, is) {
   const tie = is('tie') ? '#95c6b7' : '#edb382';
   a.path([[15, 171], [30, 178], [29, 192], [22, 195], [17, 202], [12, 200], [17, 186], [11, 183]], tie, '#614751', 1.5);
   a.path([[15, 182], [25, 188], [28, 185]], null, '#67445a', 2);
+  for (const [x, y] of [[48, 231], [213, 191], [385, 191], [523, 231]]) {
+    a.path([[x - 10, y - 4], [x, y - 11], [x + 10, y - 4], [x, y + 3], [x - 10, y - 4]], null, '#e3ac8279', 1.5);
+    a.ellipse(x, y - 4, 2.1, 2.1, '#e7b489');
+  }
+  plaque(a, 216, 225, 26, is('badge') ? 'V·1' : 'S·8');
+  for (let i = 0; i < (is('novels') ? 3 : 4); i++) book(a, 201 + i * 7, 70 + i * .9, 6, 10 + i % 3 * 4, ['#b98475', '#727b8c', '#b7977b'][i % 3]);
+  for (let i = 0; i < 6; i++) bottle(a, 499 + i * 12, 319 + i % 2 * 2, 6, 9 + i % 3 * 3,
+    i === 2 && is('mini') ? '#a8869b' : '#83a3a2');
+  shadow(a, 257, 310, 22, is('stopper') ? 1 : -1);
+  a.ellipse(257, 309, 4.8, 3.6, '#ceab82', '#684e61');
 }

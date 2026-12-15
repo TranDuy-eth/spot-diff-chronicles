@@ -49,7 +49,12 @@ export function connectInput(canvases, game, actions) {
     } else if (key === 'm') actions.audio();
     else if (key === 'r') actions.restart();
     else if (key === 'n') actions.next();
-    else if (/^[1-5]$/.test(key)) actions.select(Number(key) - 1);
+    else if (/^[1-8]$/.test(key)) actions.select(Number(key) - 1);
+    else if (key === 'tab' && !event.shiftKey && !game.modal &&
+      (event.target === document.body || canvases.includes(event.target))) {
+      event.preventDefault();
+      actions.tier();
+    }
     else if (!game.modal && key === 'h') actions.hint();
     else if (!game.modal && key === 'z') actions.loupe();
   });
