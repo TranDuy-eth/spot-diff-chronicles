@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111a1d">
+  <title>Parallax — Spot the Difference</title>
+  <link rel="icon" type="image/png" href="./icon.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="archive" id="archive" data-urgency="calm">
+    <header class="masthead">
+      <div class="identity">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div><div class="brand">PARALLAX</div><div class="brand-caption">SPOT THE DIFFERENCE</div></div>
+      </div>
+      <div class="header-actions">
+        <button id="case-select" class="button"><span aria-hidden="true">▦</span> Case archive</button>
+        <button id="audio" class="button" aria-pressed="true"><span id="audio-icon" aria-hidden="true">♫</span> <span id="audio-label">Sound on</span> <kbd>M</kbd></button>
+      </div>
+    </header>
+
+    <section class="briefing" aria-labelledby="case-title">
+      <div class="case-heading">
+        <div id="case-code" class="eyebrow"></div>
+        <h1 id="case-title"></h1>
+        <p id="case-brief"></p>
+      </div>
+      <div class="instrument-panel" aria-label="Case progress">
+        <div class="instrument progress-instrument">
+          <div class="instrument-label" id="found"></div>
+          <strong id="remaining"></strong>
+          <div id="case-progress" class="case-progress" aria-hidden="true"></div>
+        </div>
+        <div class="instrument clock-instrument">
+          <div class="instrument-label"><span class="status-dot"></span> TIME LEFT</div>
+          <strong id="clock">00:00</strong>
+          <div class="timer-track" aria-hidden="true"><div id="timer-fill"></div></div>
+        </div>
+        <div class="instrument score-instrument">
+          <div class="instrument-label">SCORE</div>
+          <strong id="score">0000</strong>
+          <div id="combo" class="combo">×1 STREAK</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="comparison" aria-label="Compare the two photographs">
+      <figure class="plate">
+        <figcaption><span><i class="plate-index">A</i> ORIGINAL</span><span class="plate-meta">REFERENCE</span></figcaption>
+        <canvas id="original" aria-label="Original photograph. Click or use the arrow keys and Space to inspect." tabindex="0"></canvas>
+      </figure>
+      <figure class="plate">
+        <figcaption><span><i class="plate-index">B</i> ALTERED</span><span class="plate-meta">COMPARE</span></figcaption>
+        <canvas id="altered" aria-label="Altered photograph. Click or use the arrow keys and Space to inspect." tabindex="0"></canvas>
+      </figure>
+    </section>
+
+    <section class="toolbar" aria-label="Inspection tools">
+      <div class="tools">
+        <button id="hint" class="button hint-button"><span aria-hidden="true">◎</span> Hint radar <span id="hint-count" class="charge"></span><kbd>H</kbd></button>
+        <button id="loupe" class="button" aria-pressed="false"><span aria-hidden="true">⊕</span> 2× Loupe <kbd>Z</kbd></button>
+        <button id="restart" class="button"><span aria-hidden="true">↻</span> Restart <kbd>R</kbd></button>
+      </div>
+      <p id="feedback" class="feedback" role="status" aria-live="polite">Click either image to inspect a difference.</p>
+    </section>
+
+    <nav class="case-strip" id="case-strip" aria-label="Jump to a case"></nav>
+    <footer class="key-guide"><span><kbd>↑ ↓ ← →</kbd> / <kbd>WASD</kbd> Move</span><span><kbd>Space</kbd> Inspect</span><span><kbd>N</kbd> Next case</span></footer>
+  </main>
+
+  <dialog id="case-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-inner">
+      <button id="dialog-close" class="button close-button" aria-label="Close">×</button>
+      <div id="dialog-kicker" class="eyebrow"></div>
+      <h2 id="dialog-title"></h2>
+      <p id="dialog-description"></p>
+      <div id="dialog-content"></div>
+      <div id="dialog-actions" class="dialog-actions"></div>
+    </div>
+  </dialog>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

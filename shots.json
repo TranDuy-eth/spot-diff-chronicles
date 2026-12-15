@@ -1,0 +1,6 @@
+[
+  { "name": "1-start.jpg", "query": "?case=1&found=3&hint=1&loupe=1&time=72&shot=1" },
+  { "name": "2-play.jpg", "query": "?case=4&found=7&time=16&shot=1" },
+  { "name": "3-end.jpg", "query": "?case=5&time=38&modal=clear&shot=1" },
+  { "name": "4-archive.jpg", "query": "?case=3&modal=select&shot=1" }
+]
